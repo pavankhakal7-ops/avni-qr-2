@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Chhota Don Jokes — Avni</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1:#ff9a9e; --bg2:#fad0c4; --bg3:#fbc2eb; --bg4:#a18cd1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: 'Poppins', sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(120deg,var(--bg1),var(--bg2),var(--bg3),var(--bg4));
+    background-size: 400% 400%;
+    animation: bgShift 12s linear infinite;
+    overflow:hidden;
+    color:#fff;
+    text-align:center;
+    position:relative;
+  }
+
+  @keyframes bgShift{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  .container{
+    max-width:800px;
+    padding:20px;
+    z-index:2;
+  }
+
+  h1{
+    font-family: 'Comic Neue', cursive;
+    font-size:clamp(28px,5vw,50px);
+    margin-bottom:15px;
+    text-shadow:0 0 10px rgba(0,0,0,.3);
+  }
+
+  .tagline{
+    font-size:clamp(16px,3vw,22px);
+    margin-bottom:25px;
+    font-weight:600;
+    text-shadow:0 0 6px rgba(0,0,0,.4);
+  }
+
+  .joke{
+    font-size:clamp(18px,3vw,26px);
+    margin:25px 0;
+    min-height:120px;
+    line-height:1.6;
+    font-weight:600;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    align-items:center;
+  }
+
+  .line{
+    display:inline-block;
+    white-space: pre;
+  }
+
+  .letter{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(20px);
+    animation: bounceIn .6s forwards;
+  }
+
+  @keyframes bounceIn{
+    0%{opacity:0; transform:translateY(30px) scale(0.8);}
+    50%{opacity:1; transform:translateY(-8px) scale(1.1);}
+    70%{transform:translateY(4px) scale(0.95);}
+    100%{opacity:1; transform:translateY(0) scale(1);}
+  }
+
+  .btn{
+    margin-top:20px;
+    padding:12px 26px;
+    font-size:18px;
+    font-weight:600;
+    color:#fff;
+    border:2px solid #fff;
+    border-radius:10px;
+    background: transparent;
+    cursor:pointer;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    position:relative;
+    z-index:3;
+    box-shadow:0 0 8px #fff,0 0 20px #ff0080,0 0 40px #ff0080;
+    animation: pulse 1.5s infinite alternate, vibrate 0.2s infinite;
+  }
+
+  @keyframes pulse{
+    from{ box-shadow:0 0 8px #fff,0 0 20px #ff0080,0 0 40px #ff0080; }
+    to{ box-shadow:0 0 14px #fff,0 0 30px #ff40a0,0 0 60px #ff40a0; }
+  }
+
+  /* vibration effect */
+  @keyframes vibrate {
+    0% { transform: translate(0); }
+    20% { transform: translate(-1px, 1px); }
+    40% { transform: translate(-1px, -1px); }
+    60% { transform: translate(1px, 1px); }
+    80% { transform: translate(1px, -1px); }
+    100% { transform: translate(0); }
+  }
+
+  .emoji{
+    position:absolute;
+    top:-50px;
+    font-size:28px;
+    animation: fall linear forwards;
+    pointer-events:none;
+    z-index:1;
+  }
+
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(360deg); opacity:0.8; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤣 Chhota Don Jokes 🤣</h1>
+    <div class="tagline">Chhota Don naam to suna hi hoga 😎</div>
+    <div id="jokeBox" class="joke"></div>
+    <button id="nextBtn" class="btn">Tap Here for Joke</button>
+  </div>
+
+<script>
+/* === Gujarati Jokes in Roman script, multi-line === */
+const jokes = [
+  [
+    "pavan: Avni ni height etli nani che ke BMW na bonnet par ubhi rey to bi khali indicator j bataki ne 😂"
+  ],
+  [  
+    "Jiya: Annu, tu BMW chalave che?",
+    "Annu: Haan, pan mane to khali seat belt j dekhaay che 😆"
+  ],
+  [
+    "Princy: Avni, tari height nu shu kariye?",
+    "Annu: Simple, BMW na sunroof mathi ubhi kari de mane 🚗"
+  ],
+  [
+    "Ridhhi: Mare pan BMW ma farvu che!",
+    "Annu: Pella mari mate high heel ni jem high seat shodhvi padse 😜"
+  ],
+  [
+    "jay: annu tara thi BMW start thay, bataki boyli – are mara pag to clutch sudhi pohnchta j nathi! 🤣"
+  ]
+];
+
+let index = 0;
+const jokeBox = document.getElementById('jokeBox');
+const btn = document.getElementById('nextBtn');
+
+/* === SHOW JOKE LINE-BY-LINE === */
+function showJoke(lines){
+  jokeBox.innerHTML = "";
+  lines.forEach((line, li)=>{
+    const div = document.createElement('div');
+    div.className = "line";
+    [...line].forEach((ch,i)=>{
+      const span = document.createElement('span');
+      span.textContent = (ch === " ") ? "\u00A0" : ch;
+      span.className = 'letter';
+      span.style.animationDelay = ((li*0.5) + i*0.05)+'s';
+      div.appendChild(span);
+    });
+    jokeBox.appendChild(div);
+  });
+}
+showJoke(jokes[index]);
+
+btn.addEventListener('click', ()=>{
+  index = (index+1)%jokes.length;
+  showJoke(jokes[index]);
+});
+
+/* === EMOJI CONFETTI BACKGROUND === */
+const emojis = ["😂","🤣","😎","🚗","🎉"];
+function spawnEmoji(){
+  const el = document.createElement('div');
+  el.className = 'emoji';
+  el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left = Math.random()*100 + "vw";
+  el.style.animationDuration = (4 + Math.random()*3) + "s";
+  document.body.appendChild(el);
+
+  setTimeout(()=> el.remove(), 7000);
+}
+setInterval(spawnEmoji, 600);
+</script>
+</body>
+</html>
